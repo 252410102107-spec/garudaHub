@@ -16,5 +16,11 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 Route::get('/healthz', fn () => response('ok'))->name('healthz');
 Route::post('/bids/{bid}/rating', [RatingController::class, 'store'])->middleware('auth')->name('ratings.store');
+// Urutan penting: rute yang butuh login (create, edit, dst.) didaftarkan SEBELUM show
+Route::resource('projects', ProjectController::class)
+    ->except(['index', 'show'])
+    ->middleware('auth');
+Route::resource('projects', ProjectController::class)
+    ->only(['index', 'show']);
 
 
