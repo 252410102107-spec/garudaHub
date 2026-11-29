@@ -13,6 +13,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::get('/healthz', fn () => response('ok'))->name('healthz');
 
 // Urutan penting: rute yang butuh login (create, edit, dst.) didaftarkan SEBELUM show
 Route::resource('projects', ProjectController::class)
